@@ -2,10 +2,11 @@ import express from "express";
 import { registerUser,loginUser, getMe, logout } from "../controllers/authController.js";
 import authMiddleware from "../middleware/authMiddleware.js";
 
-const router=express.Router();
-router.post("/register",registerUser);
-router.post("/login",loginUser);
-router.get("/me",authMiddleware,getMe);
-router.get("/logout",logout)
+const authRouter=express.Router();
+authRouter.post("/register",registerUser);
+authRouter.post("/login",loginUser);
+authRouter.get("/me",authMiddleware,getMe);
+authRouter.get("/logout",logout)
 
-export default router;
+
+export default authRouter;
