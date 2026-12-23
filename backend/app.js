@@ -4,6 +4,7 @@ import cookieParser from "cookie-parser";
 import authRouter from "./routes/authRoute.js";
 import clientRouter from "./routes/clientRoute.js";
 import projectRouter from "./routes/projectRoute.js";
+import dashboardRouter from "./routes/dashboardRoute.js";
 
 
 const app=express();
@@ -22,6 +23,7 @@ app.get("/",(req,res)=>{
 app.use("/api/auth",authRouter);
 app.use("/api/client",clientRouter);
 app.use("/api/project",projectRouter);
+app.use("/api/dashboard",dashboardRouter);
 
 
 export default app;
