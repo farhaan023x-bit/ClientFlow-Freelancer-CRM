@@ -5,4 +5,9 @@ const getDashboardStats=async ()=>{
     return response.data
 };
 
-export {getDashboardStats};
+const getUpcomingDeadlines=async ()=>{
+    const response=await API.get("/dashboard/getUpcomingDeadlines");
+    return response.data;
+};
+
+export {getDashboardStats,getUpcomingDeadlines};

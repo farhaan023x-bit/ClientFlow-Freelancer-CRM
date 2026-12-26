@@ -1,8 +1,14 @@
-import { useState,useEffect } from "react";
+import { useState,useEffect, useEffectEvent } from "react";
 import { getDashboardStats } from "../services/dashboardService";
+import { getRecentProject } from "../services/projectService";
+import { getUpcomingDeadlines } from "../services/dashboardService";
 
 function Dashboard(){
     const [stats,setStats]=useState(null);
+    const [projects,setProjects]=useState([]);
+    const [deadlines,setDeadlines]=useState([]);
+    const [loadingProjects,setLoadingprojects]=useState(true);
+    const [loadingDeadlines,setLoadingdeadlines]=useState(true);
 
     useEffect(()=>{
         const fetchStats=async ()=>{
@@ -14,8 +20,45 @@ function Dashboard(){
         fetchStats();
     },[]);
 
+    useEffect(()=>{
+        const fetchRecentProject=async ()=>{
+            try{
+                const data=await getRecentProject();
+                console.log("Recent Projects:",data);
+                setProjects(projects.data);
+
+
+            }
+            catch(error){
+                console.log("Error Fetching Recent Projects:",error);
+            }
+            finally{
+                setLoadingprojects(false);
+            }
+            fetchRecentProject();
+        }
+    },[]);
+
+    useEffect(()=>{
+        const upComingDeadlines=async ()=>{
+            try{
+                const data=await getUpcomingDeadlines();
+                console.log("Upcoming Deadlines:",data);
+                setDeadlines(deadlines.data);
+
+            }
+            catch(error){
+                console.log("Error fetching upcoming deadlines:",error);
+            }
+            finally{
+                setLoadingdeadlines(false);
+            }
+            upComingDeadlines();
+        }
+    },[]);
+
     return(
-        <div>
+        <>
             <h1>DASHBOARD</h1>
             {stats && (
                 <>
@@ -25,7 +68,36 @@ function Dashboard(){
                   <p>Completed:{stats.completed}</p>
                 </>
             )}
-        </div>
+
+            <h1>RECENT PROJECTS</h1>
+            {loadingProjects?(<p>Loading Projects...</p>): projects.length===0?(<p>No Recent projects found.</p>):(
+                projects.map((project)=>(
+                    <div key={project._id}>
+                        <h3>{project.title}</h3>
+                        <p>{project.description}</p>
+                        <p>Status:{project.status}</p>
+                        <p>Deadline:{project.deadline}</p>
+                        <p>Client:{project.client?.name || "No client assigned"}</p>
+                    </div>
+                    
+                ))
+            )}
+
+            <h1>UPCOMING DEADLINES</h1>
+            {loadingDeadlines?(<p>Loading Deadlines...</p>): deadlines.length===0?(<p>No Upcoming Deadlines</p>):(
+                deadlines.map((deadline)=>(
+                    <div key={deadline._id}>
+                        <h3>{deadline.title}</h3>
+                        <p>Deadlines:{new Date(deadline.deadline).toLocaleDateString()}</p>
+                        <p>Status:{deadline.status}</p>
+                        <p>Client:{deadline.client?.name || "No client assigned"}</p>
+                    </div>
+                ))
+
+
+            )}
+
+        </>
     )
 
 }

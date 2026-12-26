@@ -5,7 +5,7 @@ import { createProject, deleteProject, getAllProject, getSingleProject, updatePr
 const projectRouter=express.Router();
 
 projectRouter.post("/createProject",authMiddleware,createProject);
-projectRouter.get("/getAllproject",authMiddleware,getAllProject);
+projectRouter.get("/getAllProject",authMiddleware,getAllProject);
 projectRouter.get("/getSingleProject/:id",authMiddleware,getSingleProject);
 projectRouter.put("/updateProject/:id",authMiddleware,updateProject);
 projectRouter.delete("/deleteProject/:id",authMiddleware,deleteProject);
