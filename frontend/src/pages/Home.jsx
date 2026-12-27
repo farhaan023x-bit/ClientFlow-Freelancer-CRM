@@ -12,6 +12,8 @@ function Home(){
             <Link to="/login">Login</Link>
             <br /><br />
             <Link to="/dashboard">Dashboard</Link>
+            <br></br>
+            <Link to="/projects">Projects</Link>
         </>
     )
 }
