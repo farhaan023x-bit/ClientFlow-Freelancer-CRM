@@ -14,6 +14,8 @@ function Home(){
             <Link to="/dashboard">Dashboard</Link>
             <br></br>
             <Link to="/projects">Projects</Link>
+            <br /><br />
+            <Link to="/createProject"><button>Create New Project</button></Link>
         </>
     )
 }

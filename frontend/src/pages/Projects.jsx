@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getAllProject } from "../services/projectService";
+import { deleteProject } from "../services/projectService";
 
 function Projects(){
     const [projects,setProjects]=useState([]);
@@ -46,6 +47,24 @@ function Projects(){
         return sortOrder==="asc"?dateA-dateB:dateB-dateA;
     })
 
+    const handleDelete=async (id)=>{
+        const confirmDelete=window.confirm("Are you sure you want to delete this project?");
+
+        if(!confirmDelete) return;
+
+        try{
+            await deleteProject(id);
+            setProjects((prevProjects)=>prevProjects.filter((project)=>project._id!==id));
+            alert("Project deleted successfully!");
+
+        }
+        catch(error){
+            console.log("Error deleting project:",error);
+            alert(error.response?.data?.message || "Failed to delete project.");
+        }
+
+    }
+
     return(
         <>
             <h1>All Projects</h1>
@@ -73,6 +92,8 @@ function Projects(){
                         <p>
                             Client:{project.client?.name || "No Client assigned"}
                         </p>
+                        <Link to={`/project/updateProject/$id}`}><button>Edit</button></Link>
+                        <button onClick={()=>handleDelete(project._id)}>Delete</button>
                     </div>
                 ))
             )}
