@@ -7,6 +7,7 @@ import { AuthProvider } from "./context/authContext";
 import Projects from "./pages/Projects";
 import CreateProject from "./pages/CreateProject";
 import EditProject from "./pages/EditProject";
+import EditClient from "./pages/EditClient";
 
 function App(){
   return (
@@ -19,7 +20,8 @@ function App(){
         <Route path="/dashboard" element={<Dashboard/>}></Route>
         <Route path="/projects" element={<ProtectedRoute><Projects/></ProtectedRoute>}></Route>
         <Route path="/createProject" element={<ProtectedRoute><CreateProject/></ProtectedRoute>}></Route>
-        <Route path="/updateProject" element={<ProtectedRoute><EditProject/></ProtectedRoute>}></Route>
+        <Route path="/updateProject/:id" element={<ProtectedRoute><EditProject/></ProtectedRoute>}></Route>
+        <Route path="/client/updateClient/:id" element={<ProtectedRoute><EditClient/></ProtectedRoute>}></Route>
       </Routes>
 
     </BrowserRouter>
