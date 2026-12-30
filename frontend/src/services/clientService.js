@@ -10,12 +10,12 @@ const createClient=async (clientData)=>{
     return response.data;
 }
 
-const updateClient=async ({id},clientData)=>{
+const updateClient=async (id,clientData)=>{
     const response=await API.put(`/client/updateClient/${id}`,clientData);
     return response.data;
 }
 
-const deleteClient=async ({id})=>{
+const deleteClient=async (id)=>{
     const response=await API.delete(`/client/deleteClient/${id}`);
     return response.data;
 }

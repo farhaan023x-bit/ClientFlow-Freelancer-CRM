@@ -7,13 +7,17 @@ const registerUser = async (req, res) => {
     const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
-      res.status(400).json("ALL Fields are required");
+      return res.status(400).json({
+        success: false,
+        message: "All fields are required",
+      });
     }
 
-    const existingUser = await User.findOne({ email });
+    const normalizedEmail = email.trim().toLowerCase();
+    const existingUser = await User.findOne({ email: normalizedEmail });
 
     if (existingUser) {
-      res.status(409).json({
+      return res.status(409).json({
         success: false,
         message: "User already exists!! Please login",
       });
@@ -23,7 +27,7 @@ const registerUser = async (req, res) => {
 
     const newUser = await User.create({
       name: name,
-      email: email,
+      email: normalizedEmail,
       password: hashedPassword,
     });
 
@@ -38,7 +42,7 @@ const registerUser = async (req, res) => {
     });
   } catch (error) {
     return res.status(500).json({
-      status: false,
+      success: false,
       message: "Something went wrong",
       error: error.message,
     });
@@ -50,16 +54,17 @@ const loginUser = async (req, res) => {
     const { email, password } = req.body;
 
     if (!email || !password) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "Email and Password are required",
       });
     }
 
-    const user = await User.findOne({ email }).select("+password");
+    const normalizedEmail = email.trim().toLowerCase();
+    const user = await User.findOne({ email: normalizedEmail }).select("+password");
 
     if (!user) {
-      res.status(401).json({
+      return res.status(401).json({
         success: false,
         message: "User Not Found",
       });
@@ -67,17 +72,18 @@ const loginUser = async (req, res) => {
 
     const isPasswordCorrect = await bcryptjs.compare(password, user.password);
     if (!isPasswordCorrect) {
-      res.status(401).json({
+      return res.status(401).json({
         success: false,
         message: "Invalid Password",
       });
     }
 
+    const isProd = process.env.NODE_ENV === "production";
     const token = generateToken(user._id);
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      secure: isProd,
+      sameSite: isProd ? "none" : "lax",
       path:"/",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
@@ -92,7 +98,7 @@ const loginUser = async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Something went wrong",
       error: error.message,
@@ -129,10 +135,11 @@ const getMe=async (req,res)=>{
 
 const logout=async (req,res)=>{
   try{
+    const isProd = process.env.NODE_ENV === "production";
     res.clearCookie("token",{
       httpOnly:true,
-      secure:process.env.NODE_ENV==="production",
-      sameSite:"lax",
+      secure:isProd,
+      sameSite:isProd ? "none" : "lax",
       path:"/"
     });
 

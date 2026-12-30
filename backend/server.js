@@ -12,7 +12,7 @@ const startServer = async () => {
 
         console.log("Database connected. Starting server...");
 
-        app.listen(PORT, "127.0.0.1", () => {
+        app.listen(PORT, () => {
             console.log(`SERVER is running at http://localhost:${PORT}`);
         });
 

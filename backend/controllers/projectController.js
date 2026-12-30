@@ -11,6 +11,12 @@ const createProject=async (req,res)=>{
             });
         }
 
+        if(!client){
+            return res.status(400).json({
+                message:"Client is required"
+            });
+        }
+
         const existingClient=await Client.findOne({
             _id:client,
             user:req.user
@@ -25,8 +31,8 @@ const createProject=async (req,res)=>{
         const project=await Project.create({
             title,
             description,
-            status,
-            deadline,
+            status:status || "Pending",
+            deadline:deadline || undefined,
             client,
             user:req.user
         });
@@ -51,10 +57,11 @@ const createProject=async (req,res)=>{
 
 const getAllProject=async (req,res)=>{
     try{
-        const project=await Project.find({user:req.user}).populate("client","name email company");
+        const projects=await Project.find({user:req.user}).populate("client","name email company");
 
         return res.status(200).json({
-            message:"Projects fetched successfully",project
+            message:"Projects fetched successfully",
+            projects
         });
 
     }
@@ -74,6 +81,11 @@ const getSingleProject=async (req,res)=>{
             user:req.user
         }).populate("client","name email company");
 
+        if(!project){
+            return res.status(404).json({
+                message:"Project not found"
+            });
+        }
 
         return res.status(200).json({
             message:"Project Fetched successfully",
@@ -106,7 +118,7 @@ const updateProject=async (req,res)=>{
         },
         {
             new:true,
-            newValidators:true
+            runValidators:true
 
         }).populate("client","name email company");
 

@@ -6,7 +6,7 @@ const getDashboardStats=async ()=>{
 };
 
 const getUpcomingDeadlines=async ()=>{
-    const response=await API.get("/dashboard/getUpcomingDeadlines");
+    const response=await API.get("/dashboard/deadlines");
     return response.data;
 };
 

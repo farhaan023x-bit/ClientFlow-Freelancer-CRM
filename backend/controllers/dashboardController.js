@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Project from "../models/projectModel.js";
 
 const getDashboardStats=async (req,res)=>{
@@ -5,7 +6,7 @@ const getDashboardStats=async (req,res)=>{
         const stats=await Project.aggregate([
             {
                 $match:{
-                    user:req.user
+                    user:new mongoose.Types.ObjectId(req.user)
                 }
             },
             {
@@ -74,7 +75,7 @@ const getRecentProject=async (req,res)=>{
     try{
         const projects=await Project.find({
             user:req.user
-        }).sort({createdAt:-1}).limit(5);
+        }).populate("client","name email company").sort({createdAt:-1}).limit(5);
 
         return res.status(200).json({
             message:"Recent Projects feteched Successfully!",
@@ -92,15 +93,17 @@ const getRecentProject=async (req,res)=>{
 const getUpcomingDeadlines=async (req,res)=>{
     try{
         const currentDate=new Date();
+        currentDate.setHours(0,0,0,0);
         const nextWeek=new Date();
         nextWeek.setDate(nextWeek.getDate()+7);
+        nextWeek.setHours(23,59,59,999);
 
         const projects=await Project.find({user:req.user,
             deadline:{
                 $gte:currentDate,
                 $lte:nextWeek
             }
-        }).sort({deadline:1});
+        }).populate("client","name email company").sort({deadline:1});
 
         return res.status(200).json({
             success:true,

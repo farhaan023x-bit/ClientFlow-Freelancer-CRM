@@ -22,7 +22,7 @@ const createClient=async (req,res)=>{
     })
 
     return res.status(201).json({
-        status:true,
+        success:true,
         message:"Client created successfully",
         client:newClient
     })
@@ -31,7 +31,8 @@ const createClient=async (req,res)=>{
     catch(error){
         return res.status(500).json({
             success:false,
-            message:"Something went wrong",error
+            message:"Something went wrong",
+            error:error.message
         })
     }
     
@@ -56,12 +57,14 @@ const getClient=async (req,res)=>{
 
         if(allClients.length===0){
             return res.status(200).json({
-                message:"No Clients Found!"
+                success:true,
+                message:"No Clients Found!",
+                clients:[]
             })
         }
 
         return res.status(200).json({
-            status:true,
+            success:true,
             message:"Clients fetched successfully",
             clients:allClients
         })
@@ -69,7 +72,7 @@ const getClient=async (req,res)=>{
     }
     catch(error){
         return res.status(500).json({
-            status:false,
+            success:false,
             message:"Something went wrong",
             error:error.message
         })
@@ -79,13 +82,13 @@ const getClient=async (req,res)=>{
 
 const updateClient=async (req,res)=>{
     try{
-        const {clientId}=req.params;
+        const {id}=req.params;
         const userId=req.user;
 
         const {name,email,phone,company,status,notes}=req.body;
 
         const updatedClients=await Client.findOneAndUpdate({
-            id:clientId,
+            _id:id,
             user:userId},
         {
             name,
@@ -115,7 +118,7 @@ const updateClient=async (req,res)=>{
     }
     catch(error){
         return res.status(500).json({
-            status:false,
+            success:false,
             message:"Something went wrong",
             error:error.message
         })
@@ -146,7 +149,7 @@ const deleteClient=async (req,res)=>{
     }
     catch(error){
         return res.status(500).json({
-            status:false,
+            success:false,
             message:"Something went wrong",
             error:error.message
         })

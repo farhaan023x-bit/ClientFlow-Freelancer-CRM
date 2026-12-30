@@ -8,6 +8,8 @@ import Projects from "./pages/Projects";
 import CreateProject from "./pages/CreateProject";
 import EditProject from "./pages/EditProject";
 import EditClient from "./pages/EditClient";
+import Clients from "./pages/Clients";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 function App(){
   return (
@@ -17,7 +19,8 @@ function App(){
         <Route path="/" element={<Home/>}></Route>
         <Route path="/register" element={<Register/>}></Route>
         <Route path="/login" element={<Login/>}></Route>
-        <Route path="/dashboard" element={<Dashboard/>}></Route>
+        <Route path="/dashboard" element={<ProtectedRoute><Dashboard/></ProtectedRoute>}></Route>
+        <Route path="/clients" element={<ProtectedRoute><Clients/></ProtectedRoute>}></Route>
         <Route path="/projects" element={<ProtectedRoute><Projects/></ProtectedRoute>}></Route>
         <Route path="/createProject" element={<ProtectedRoute><CreateProject/></ProtectedRoute>}></Route>
         <Route path="/updateProject/:id" element={<ProtectedRoute><EditProject/></ProtectedRoute>}></Route>

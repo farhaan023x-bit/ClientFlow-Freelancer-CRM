@@ -10,9 +10,14 @@ const loginUser=async (credentials)=>{
     return response.data;
 }
 
+const getMe=async ()=>{
+    const response=await API.get("/auth/me");
+    return response.data;
+}
+
 const logout=async ()=>{
     const response=await API.get("/auth/logout");
     return response.data;
 }
 
-export {registerUser,loginUser,logout};
+export {registerUser,loginUser,getMe,logout};

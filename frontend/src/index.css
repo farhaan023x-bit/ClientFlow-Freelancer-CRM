@@ -1,0 +1,270 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-body: "Montserrat Alternates", system-ui, sans-serif;
+  --font-ui: "Inter Tight", system-ui, sans-serif;
+
+  --color-cream: #f4f0ec;
+  --color-warm: #f2e9e2;
+  --color-taupe: #d7cdc5;
+  --color-dark: #252122;
+  --color-dark-2: #2b2728;
+  --color-light: #fafafa;
+  --color-muted: #827e7f;
+
+  --color-brand-yellow: #f2e144;
+  --color-brand-blue: #91ceef;
+  --color-brand-green: #25d572;
+  --color-brand-pink: #f380e7;
+  --color-brand-orange: #fc5702;
+}
+
+:root {
+  --ease-jw: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #f4f0ec;
+  color: #252122;
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+/* Display typography matching Jamie Windell's Anton headings */
+.font-display-jw {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+
+.font-ui-jw {
+  font-family: var(--font-ui);
+}
+
+/* Tactile Brutalist Pill Button (inverts & presses into 4px shadow) */
+.btn-jw {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  background-color: #f2e144;
+  color: #252122;
+  border: 2px solid #252122;
+  border-radius: 999px;
+  box-shadow: 4px 4px 0 #000;
+  transition: transform 0.25s var(--ease-jw), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s var(--ease-jw);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.btn-jw:hover,
+.btn-jw:focus-visible {
+  background-color: #252122;
+  color: #f2e144;
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 #000;
+  outline: none;
+}
+
+.btn-jw .btn-arrow {
+  transition: transform 0.25s var(--ease-jw);
+}
+
+.btn-jw:hover .btn-arrow {
+  transform: translateX(4px);
+}
+
+/* Secondary White/Cream Tactile Button */
+.btn-jw-light {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  background-color: #fafafa;
+  color: #252122;
+  border: 2px solid #252122;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #252122;
+  transition: transform 0.25s var(--ease-jw), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s var(--ease-jw);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btn-jw-light:hover,
+.btn-jw-light:focus-visible {
+  background-color: #252122;
+  color: #fafafa;
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #252122;
+  outline: none;
+}
+
+/* Danger / Delete Tactile Button */
+.btn-jw-danger {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  background-color: #f380e7;
+  color: #252122;
+  border: 2px solid #252122;
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 #252122;
+  transition: transform 0.25s var(--ease-jw), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s var(--ease-jw);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.btn-jw-danger:hover {
+  background-color: #fc5702;
+  color: #fafafa;
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #252122;
+}
+
+/* Hard-bordered Brutalist Cards */
+.card-jw {
+  border: 2px solid #252122;
+  border-radius: 20px;
+  box-shadow: 6px 6px 0 #252122;
+  transition: transform 0.3s var(--ease-jw), box-shadow 0.3s var(--ease-jw);
+}
+
+.card-jw-hover:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #252122;
+}
+
+.card-jw-sm {
+  border: 2px solid #252122;
+  border-radius: 16px;
+  box-shadow: 4px 5px 0 #252122;
+  transition: transform 0.25s var(--ease-jw), box-shadow 0.25s var(--ease-jw);
+}
+
+/* Inputs matching tactile theme */
+.input-jw {
+  width: 100%;
+  background-color: #fafafa;
+  color: #252122;
+  border: 2px solid #252122;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: box-shadow 0.2s var(--ease-jw), transform 0.2s var(--ease-jw), border-color 0.2s ease;
+}
+
+.input-jw:focus {
+  outline: none;
+  border-color: #252122;
+  box-shadow: 4px 4px 0 #f2e144;
+  transform: translate(-1px, -1px);
+}
+
+/* Tilted Tape Sticker */
+.sticker-jw {
+  display: inline-block;
+  padding: 6px 12px;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: #252122;
+  border: 2px solid #252122;
+  box-shadow: 2px 3px 0 #252122;
+}
+}
+
+/* Entrance Reveal Animation (cubic-bezier(.34,1.3,.64,1)) */
+@keyframes jwReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reveal-jw {
+  animation: jwReveal 0.42s var(--ease-bounce) both;
+}
+
+.delay-1 { animation-delay: 45ms; }
+.delay-2 { animation-delay: 90ms; }
+.delay-3 { animation-delay: 135ms; }
+.delay-4 { animation-delay: 180ms; }
+
+/* Continuous Spin & Float Motifs */
+@keyframes jwSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes jwFloat {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-10px) rotate(-1deg); }
+}
+
+.spin-jw {
+  animation: jwSpin 24s linear infinite;
+}
+
+.float-jw {
+  animation: jwFloat 4s ease-in-out infinite;
+}
+
+/* Infinite Scrolling Marquee Band */
+@keyframes jwMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-jw {
+  display: flex;
+  width: max-content;
+  animation: jwMarquee 24s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-jw {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-jw,
+  .spin-jw,
+  .float-jw,
+  .marquee-jw {
+    animation: none !important;
+  }
+  .btn-jw,
+  .btn-jw-light,
+  .btn-jw-danger,
+  .card-jw,
+  .card-jw-sm {
+    transition: none !important;
+  }
+}
