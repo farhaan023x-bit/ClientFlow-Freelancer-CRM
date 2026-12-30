@@ -61,39 +61,50 @@ function Home() {
       </header>
 
       {/* Hero Section */}
-      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-16 lg:pt-20 lg:pb-24 relative">
-        <div className="max-w-4xl">
-          <div className="mb-6 reveal-jw">
-            <span className="sticker-jw bg-[#91ceef] float-jw">
-              For Freelancers &amp; Studios
-            </span>
+      <section className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 pb-16 lg:pt-20 lg:pb-24">
+        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
+          <div className="max-w-4xl">
+            <div className="mb-6 reveal-jw">
+              <span className="sticker-jw bg-[#91ceef] float-jw">
+                For Freelancers &amp; Studios
+              </span>
+            </div>
+
+            <h1 className="font-display-jw text-[clamp(3.2rem,1.5rem+6.8vw,6.8rem)] text-[#252122] mb-6 reveal-jw delay-1">
+              Clients, Projects &amp; Deadlines. All Handled.
+            </h1>
+
+            <p className="text-[clamp(1.05rem,0.95rem+0.4vw,1.3rem)] font-medium text-[#252122]/85 max-w-2xl leading-relaxed mb-9 reveal-jw delay-2">
+              Stop digging through messy spreadsheets. ClientFlow gives you one fast workspace to
+              organize client details, monitor project progress, and catch upcoming deadlines early.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 reveal-jw delay-3">
+              <Link to={user ? "/dashboard" : "/register"} className="btn-jw px-7 py-3.5 text-base">
+                {user ? "Go to Dashboard" : "Create Free Account"}
+                <ArrowRight size={18} className="btn-arrow" />
+              </Link>
+              <Link to="/createProject" className="btn-jw-light px-6 py-3.5">
+                Create New Project
+              </Link>
+            </div>
           </div>
 
-          <h1 className="font-display-jw text-[clamp(3.2rem,1.5rem+6.8vw,6.8rem)] text-[#252122] mb-6 reveal-jw delay-1">
-            Clients, Projects &amp; Deadlines. All Handled.
-          </h1>
-
-          <p className="text-[clamp(1.05rem,0.95rem+0.4vw,1.3rem)] font-medium text-[#252122]/85 max-w-2xl leading-relaxed mb-9 reveal-jw delay-2">
-            Stop digging through messy spreadsheets. ClientFlow gives you one fast workspace to
-            organize client details, monitor project progress, and catch upcoming deadlines early.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-4 reveal-jw delay-3">
-            <Link to={user ? "/dashboard" : "/register"} className="btn-jw px-7 py-3.5 text-base">
-              {user ? "Go to Dashboard" : "Create Free Account"}
-              <ArrowRight size={18} className="btn-arrow" />
-            </Link>
-            <Link to="/createProject" className="btn-jw-light px-6 py-3.5">
-              Create New Project
-            </Link>
-          </div>
-        </div>
-
-        {/* Spinning Orange Badge Motif */}
-        <div className="hidden lg:flex absolute right-14 top-20 w-32 h-32 rounded-full bg-[#fc5702] border-2 border-[#252122] shadow-[4px_5px_0_#252122] items-center justify-center spin-jw select-none">
-          <div className="text-center text-[#fafafa] font-ui-jw font-bold text-xs uppercase leading-tight px-3">
-            <Sparkles size={20} className="mx-auto mb-1" />
-            Track • Ship • Repeat
+          {/* Large Spinning Orange Badge Motif */}
+          <div className="hidden lg:flex shrink-0 items-center justify-center pr-4 xl:pr-8 reveal-jw delay-2">
+            <div className="w-64 h-64 xl:w-76 xl:h-76 rounded-full bg-[#fc5702] border-2 border-[#252122] shadow-[6px_7px_0_#252122] flex items-center justify-center select-none relative">
+              <div className="w-[86%] h-[86%] rounded-full border-2 border-dashed border-[#fafafa]/70 flex items-center justify-center spin-jw">
+                <div className="text-center text-[#fafafa] font-ui-jw font-bold uppercase leading-tight px-5">
+                  <Sparkles size={40} className="mx-auto mb-2.5" />
+                  <p className="font-display-jw text-3xl xl:text-4xl tracking-wide mb-1">
+                    Track • Ship
+                  </p>
+                  <p className="text-xs xl:text-sm tracking-widest opacity-90">
+                    Clients • Deadlines • Repeat
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
